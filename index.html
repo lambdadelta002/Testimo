@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Interaktif</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        #output {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>👋 Selamat Datang</h2>
+
+    <input type="text" id="nama" placeholder="Masukkan nama kamu">
+    <input type="number" id="umur" placeholder="Masukkan umur kamu">
+
+    <button onclick="tampilkan()">Kirim</button>
+
+    <p id="output"></p>
+</div>
+
+<script>
+function tampilkan() {
+    let nama = document.getElementById("nama").value;
+    let umur = document.getElementById("umur").value;
+
+    if (nama === "" || umur === "") {
+        document.getElementById("output").innerText =
+            "⚠️ Data belum lengkap";
+        return;
+    }
+
+    document.getElementById("output").innerText =
+        "Halo " + nama + ", umur kamu " + umur + " tahun 🎉";
+}
+</script>
+
+</body>
+</html>
